@@ -8,6 +8,9 @@ import br.com.projeto.api.modelo.Cliente;
 import br.com.projeto.api.repositorio.Repositorio;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+
 
 @RestController
 public class Controle {
@@ -24,6 +27,11 @@ public class Controle {
     @GetMapping("/")
     public Iterable<Cliente> selecionar() {
         return acao.findAll();
+    }
+
+    @PutMapping
+    public Cliente editar(@RequestBody Cliente c){
+        return acao.save(c);
     }
 
 }

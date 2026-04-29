@@ -16,15 +16,14 @@ public class Controle {
     private Repositorio acao;
 
     @PostMapping
-
     public Cliente cadastrar(@RequestBody Cliente c) {
         return acao.save(c);
     }
 
-    // Metódo que retorna o Hello Word
+    // Metódo que retorna a lista de clientes
     @GetMapping("/")
-    public String teste() {
-        return "Hello World";
+    public Iterable<Cliente> selecionar() {
+        return acao.findAll();
     }
 
 }
